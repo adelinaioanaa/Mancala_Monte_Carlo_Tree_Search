@@ -5,15 +5,15 @@ import GameLogic as GL
 
 HOLES_COUNT_SIDE = 7
 HOLES_COUNT = HOLES_COUNT_SIDE * 2
+ITERATIONS = 1000
 
 
 
 class Board:
 
     def __init__(self):
-        self.P1 = p.Human(self)
-        settings = p.DIFFICULTY_SETTINGS["mediu"]       
-        self.P2 = p.Bot(self, iterations=settings["iterations"], exploration=settings["exploration"], policy="random")
+        self.P1 = p.Human(self)       
+        self.P2 = p.Bot(self, iterations=ITERATIONS, exploration=1.414)
         self.CurrentPlayer = self.P1
         self.holes = []
 
